@@ -1,0 +1,229 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --primary-dark: #181830;
+  --secondary-dark: #333346;
+  --text-dark: #fff;
+  --muted-dark: #aaa4a4;
+
+  --primary-light: #fff;
+  --secondary-light: #f5f5f5;
+  --text-light: #222;
+  --muted-light: #666;
+
+  --accent: linear-gradient(135deg, #450688, #0b44a7);
+  --radius: 12px;
+  --shadow: 0 8px 20px rgba(12, 12, 12, 0.25);
+  --transition: 0.3s ease;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--accent);
+  color: var(--text-dark);
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  transition: background var(--transition), color var(--transition);
+}
+
+body.light {
+  background: linear-gradient(to right, #fdfbfb, #ebedee);
+  color: var(--text-light);
+}
+
+#wrapper {
+  width: 90%;
+  max-width: 600px;
+  margin: 50px auto;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+header .title {
+  font-size: 2.5rem;
+  font-weight: 600;
+  letter-spacing: 6px;
+  margin: 0;
+}
+
+#theme-toggle {
+  background: transparent;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  transition: transform var(--transition);
+}
+
+#theme-toggle:hover {
+  transform: rotate(20deg);
+}
+
+#todo-app {
+  background: var(--primary-dark);
+  padding: 25px;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  margin-top: 20px;
+  transition: background var(--transition), color var(--transition);
+}
+
+body.light #todo-app {
+  background: var(--primary-light);
+  color: var(--text-light);
+}
+
+#new-todo {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: var(--radius);
+  margin-bottom: 20px;
+  font-size: 1rem;
+  outline: none;
+  box-shadow: inset 0 2px 5px rgba(17, 17, 17, 0.2);
+  transition: box-shadow var(--transition);
+}
+
+#new-todo:focus {
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+#todo-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#todo-list li {
+  background: var(--secondary-dark);
+  padding: 15px;
+  margin: 8px 0;
+  border-radius: var(--radius);
+  cursor: grab;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: background var(--transition), transform var(--transition);
+}
+
+body.light #todo-list li {
+  background: var(--secondary-light);
+  color: var(--text-light);
+}
+
+#todo-list li:hover {
+  transform: scale(1.02);
+}
+
+#todo-list li.completed span {
+  text-decoration: line-through;
+  color: #888;
+}
+
+#todo-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: var(--muted-dark);
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+body.light #todo-footer {
+  color: var(--muted-light);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  flex: 1;
+}
+
+.filters button {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  margin: 0 6px;
+  font-size: 0.9rem;
+  transition: color var(--transition), transform var(--transition);
+}
+
+.filters button:hover {
+  color: #fff;
+  transform: scale(1.1);
+}
+
+body.light .filters button:hover {
+  color: #000;
+}
+
+.filters button.active {
+  font-weight: bold;
+  border-bottom: 2px solid #2575fc;
+}
+
+#clear-completed {
+  background: none;
+  border: none;
+  color: inherit;
+  cursor: pointer;
+  transition: color var(--transition);
+}
+
+#clear-completed:hover {
+  color: #ff6b6b;
+}
+
+.reorder-hint {
+  text-align: center;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  header .title {
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+  }
+
+  #todo-app {
+    padding: 18px;
+  }
+
+  #todo-list li {
+    font-size: 0.95rem;
+    padding: 12px;
+  }
+
+  #todo-footer {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 900px) {
+  #wrapper {
+    max-width: 750px;
+  }
+
+  header .title {
+    font-size: 3rem;
+  }
+}
+
+#todo-list li.dragging {
+  opacity: 0.5;
+  transform: rotate(2deg);
+}
